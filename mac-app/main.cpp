@@ -10,7 +10,11 @@ void StartInputScript();  // input_script.cpp
 
 class L4d2App : public rex::app::TitleApp {
  public:
-  L4d2App() : TitleApp("l4d2", kPPCImageConfig) { l4d2::PreferSynchronousShaderCompilation(); }
+  L4d2App() : TitleApp("l4d2", kPPCImageConfig) {
+    // L4D2_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("L4D2_BACKGROUND_SHADERS");
+    l4d2::ConfigureShaders(background ? *background == '1' : l4d2::kBackgroundByDefault);
+  }
 
  protected:
   rex::Result<void> OnTitleLaunch(rex::kernel::TitleRuntime& title) override {

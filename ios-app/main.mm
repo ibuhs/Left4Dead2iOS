@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -28,7 +29,9 @@ std::vector<std::string> g_shader_store_seeding;
 
 class L4d2App final : public rex::app::TitleApp {
  public:
-  L4d2App() : TitleApp("l4d2", kPPCImageConfig) { l4d2::PreferSynchronousShaderCompilation(); }
+  L4d2App() : TitleApp("l4d2", kPPCImageConfig) {
+    l4d2::ConfigureShaders(background_shaders::Enabled(l4d2::kBackgroundByDefault));
+  }
 
  protected:
   rex::Result<void> OnTitleLaunch(rex::kernel::TitleRuntime& title) override {
